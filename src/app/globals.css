@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ───────── Design tokens ───────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* 紙張與墨色 */
+  --color-paper: #f6f3ec;
+  --color-paper-deep: #eee9de;
+  --color-card: #fffdf8;
+  --color-ink: #1a1813;
+  --color-ink-soft: #4a463d;
+  --color-muted: #8a8478;
+  --color-line: #e3ddd0;
+  --color-line-strong: #cfc7b6;
+
+  /* 品牌色：墨綠 + 黃銅 */
+  --color-forest: #1f3b2e;
+  --color-forest-deep: #142a20;
+  --color-forest-soft: #e5ece6;
+  --color-brass: #a8834b;
+  --color-brass-soft: #f3ead9;
+
+  /* 風險色（低彩度） */
+  --color-risk-high: #a3261b;
+  --color-risk-high-soft: #f7e6e1;
+  --color-risk-medium: #94580c;
+  --color-risk-medium-soft: #f6ecda;
+  --color-risk-low: #2f6b45;
+  --color-risk-low-soft: #e3eee5;
+
+  --shadow-card: 0 1px 0 rgb(26 24 19 / 0.04), 0 8px 24px -12px rgb(26 24 19 / 0.12);
+  --shadow-float: 0 1px 0 rgb(26 24 19 / 0.05), 0 30px 60px -20px rgb(26 24 19 / 0.25);
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ───────── Base ───────── */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+  ::selection {
+    @apply bg-forest text-paper;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest;
+  }
+}
+
+/* ───────── Components ───────── */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.22em] text-brass uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-brass/60;
+  }
+
+  .heading-display {
+    @apply font-serif font-semibold tracking-tight text-ink;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-card shadow-card;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest text-paper hover:bg-forest-deep;
+  }
+  .btn-secondary {
+    @apply btn border border-line-strong bg-card text-ink hover:border-ink/40;
+  }
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-paper-deep hover:text-ink;
+  }
+
+  .input {
+    @apply block w-full rounded-xl border border-line-strong bg-card px-4 py-2.5 text-ink transition outline-none placeholder:text-muted focus:border-forest focus:ring-4 focus:ring-forest/10;
+  }
+
+  .link {
+    @apply underline decoration-line-strong underline-offset-4 transition hover:decoration-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
